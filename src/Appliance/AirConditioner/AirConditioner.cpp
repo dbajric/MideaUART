@@ -16,7 +16,9 @@ void AirConditioner::m_setup() {
     timer->reset();
     this->m_getPowerUsage();
   });
-  this->m_powerUsageTimer.start(30000);
+  // Disable power usage polling for now, as my device doesn't support it
+  // and it causes unnecessary traffic on the network.
+  // this->m_powerUsageTimer.start(30000);
 }
 
 static bool checkConstraints(const Mode &mode, const Preset &preset) {
